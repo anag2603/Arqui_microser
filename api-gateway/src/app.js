@@ -25,6 +25,8 @@ app.use((req, _res, next) => {
   delete req.headers['x-user-id'];
   delete req.headers['x-user-email'];
   delete req.headers['x-user-rol'];
+  delete req.headers['x-token-jti'];
+  delete req.headers['x-token-exp'];
   delete req.headers['x-internal-secret'];
   delete req.headers['x-internal-key'];
   next();
@@ -45,6 +47,7 @@ app.use('/internal', (_req, res) => {
 
 // 5. Protección JWT en rutas privadas
 app.use('/users', authMiddleware);
+app.use('/auth/logout', authMiddleware);
 
 // Helper para configurar proxies en http-proxy-middleware v3
 function buildProxy(target, pathFilter) {
@@ -58,6 +61,8 @@ function buildProxy(target, pathFilter) {
           proxyReq.setHeader('x-user-id', String(req.user.userId));
           if (req.user.email) proxyReq.setHeader('x-user-email', String(req.user.email));
           if (req.user.rol) proxyReq.setHeader('x-user-rol', String(req.user.rol));
+          if (req.user.jti) proxyReq.setHeader('x-token-jti', String(req.user.jti));
+          if (req.user.exp) proxyReq.setHeader('x-token-exp', String(req.user.exp));
         }
       },
       error: (err, _req, res) => {
