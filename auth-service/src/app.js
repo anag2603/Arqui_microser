@@ -1,4 +1,6 @@
 const express = require('express');
+const registerRoute = require('./routes/register');
+const loginRoute = require('./routes/login');
 const refreshRoute = require('./routes/refresh');
 const logoutRoute = require('./routes/logout');
 
@@ -9,8 +11,8 @@ app.get('/health', (req, res) => {
   res.json({ status: 'ok', service: 'auth-service' });
 });
 
-// TODO (Adalid, Ricardo): montar aquí las rutas de auth (register, login, refresh, logout)
-
+app.use('/auth', registerRoute);
+app.use('/auth', loginRoute);
 app.use('/auth', refreshRoute);
 app.use('/auth', logoutRoute);
 
