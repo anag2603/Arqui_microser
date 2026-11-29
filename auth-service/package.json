@@ -19,7 +19,8 @@
     "dotenv": "^18.0.10",
     "express": "^4.22.3",
     "ioredis": "^6.1.0",
-    "pg": "^8.23.1"
+    "pg": "^8.23.1",
+    "tienda-auth-root": "file:.."
   },
   "devDependencies": {
     "jest": "^30.5.2",

@@ -84,6 +84,18 @@ services:
       - user-service
       - redis
 
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        VITE_API_URL: http://localhost:${GATEWAY_PORT}
+    container_name: tienda-frontend
+    ports:
+      - '5173:80'
+    depends_on:
+      - api-gateway
+
 volumes:
   postgres_data:
   redis_data:
