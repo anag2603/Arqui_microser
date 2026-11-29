@@ -12,7 +12,8 @@
   "dependencies": {
     "dotenv": "^18.0.10",
     "ioredis": "^6.1.0",
-    "jsonwebtoken": "^9.0.3"
+    "jsonwebtoken": "^9.0.3",
+    "tienda-auth-root": "file:.."
   },
   "devDependencies": {
     "jest": "^30.5.2"

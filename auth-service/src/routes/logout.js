@@ -18,9 +18,9 @@ router.post('/logout', async (req, res) => {
   const ttl = exp - Math.floor(Date.now() / 1000);
 
   try {
-    await blacklistToken(jti, ttl);       // 1. el access token ya no sirve
-    await deleteRefreshTokens(userId);    // 2. no se puede renovar
-    await clearSession(userId);           // 3. se cierra la sesión
+    await blacklistToken(jti, ttl); // 1. el access token ya no sirve
+    await deleteRefreshTokens(userId); // 2. no se puede renovar
+    await clearSession(userId); // 3. se cierra la sesión
     return res.json({ message: 'Sesión cerrada' });
   } catch (err) {
     console.error('POST /auth/logout falló:', err);
