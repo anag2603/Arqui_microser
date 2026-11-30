@@ -10,6 +10,7 @@ const app = express();
 
 const AUTH_SERVICE_URL = process.env.AUTH_SERVICE_URL || 'http://localhost:3001';
 const USER_SERVICE_URL = process.env.USER_SERVICE_URL || 'http://localhost:3002';
+const STORE_SERVICE_URL = process.env.STORE_SERVICE_URL || 'http://localhost:3003';
 const FRONTEND_ORIGIN = process.env.FRONTEND_ORIGIN || 'http://localhost:5173';
 
 // 1. CORS para permitir peticiones del frontend
@@ -45,11 +46,12 @@ app.use('/internal', (_req, res) => {
   res.status(403).json({ message: 'Ruta interna no accesible desde el gateway' });
 });
 
-// 5. Protección JWT en rutas privadas
+// 5. Protección JWT en rutas privadas (RF7)
 app.use('/users', authMiddleware);
 app.use('/auth/logout', authMiddleware);
+app.use('/cart', authMiddleware);
+app.use('/orders', authMiddleware);
 
-// Helper para configurar proxies en http-proxy-middleware v3
 function buildProxy(target, pathFilter) {
   return createProxyMiddleware({
     target,
@@ -75,8 +77,11 @@ function buildProxy(target, pathFilter) {
   });
 }
 
-// 6. Redirección (Proxy) hacia auth-service y user-service
+// 6. Redirección hacia auth-service, user-service y store-service
 app.use(buildProxy(AUTH_SERVICE_URL, '/auth'));
 app.use(buildProxy(USER_SERVICE_URL, '/users'));
+app.use(buildProxy(STORE_SERVICE_URL, '/products'));
+app.use(buildProxy(STORE_SERVICE_URL, '/cart'));
+app.use(buildProxy(STORE_SERVICE_URL, '/orders'));
 
 module.exports = app;

@@ -11,7 +11,7 @@
     "lint": "eslint .",
     "format": "prettier --write \"**/*.{js,json,yml,yaml}\"",
     "format:check": "prettier --check \"**/*.{js,json,yml,yaml}\"",
-    "test:unit": "npm --prefix shared test && npm --prefix auth-service test && npm --prefix user-service test && npm --prefix api-gateway test",
+    "test:unit": "npm --prefix shared test && npm --prefix auth-service test && npm --prefix user-service test && npm --prefix api-gateway test && npm --prefix store-service test",
     "test:integration": "jest --config jest.integration.config.js --runInBand",
     "test:e2e": "node scripts/integration-test.js"
   },

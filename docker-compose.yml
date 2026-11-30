@@ -67,6 +67,23 @@ services:
       redis:
         condition: service_healthy
 
+  store-service:
+    build:
+      context: .
+      dockerfile: store-service/Dockerfile
+    container_name: tienda-store
+    env_file: .env
+    environment:
+      POSTGRES_HOST: postgres
+      REDIS_HOST: redis
+    ports:
+      - '${STORE_PORT}:${STORE_PORT}'
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
   api-gateway:
     build:
       context: .
@@ -77,11 +94,13 @@ services:
       REDIS_HOST: redis
       AUTH_SERVICE_URL: http://auth-service:${AUTH_PORT}
       USER_SERVICE_URL: http://user-service:${USER_PORT}
+      STORE_SERVICE_URL: http://store-service:${STORE_PORT}
     ports:
       - '${GATEWAY_PORT}:${GATEWAY_PORT}'
     depends_on:
       - auth-service
       - user-service
+      - store-service
       - redis
 
   frontend:
