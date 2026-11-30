@@ -12,7 +12,8 @@
     "format": "prettier --write \"**/*.{js,json,yml,yaml}\"",
     "format:check": "prettier --check \"**/*.{js,json,yml,yaml}\"",
     "test:unit": "npm --prefix shared test && npm --prefix auth-service test && npm --prefix user-service test && npm --prefix api-gateway test",
-    "test:integration": "jest --config jest.integration.config.js --runInBand"
+    "test:integration": "jest --config jest.integration.config.js --runInBand",
+    "test:e2e": "node scripts/integration-test.js"
   },
   "keywords": [],
   "author": "",
